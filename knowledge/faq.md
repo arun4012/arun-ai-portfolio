@@ -40,7 +40,7 @@ A: Arun has extensive professional experience with RxJS, including Observables, 
 A: Arun's primary role is front-end development with Angular. He collaborates with backend .NET teams for REST API integration and writes SQL queries against Microsoft SQL Server for debugging. He does not list professional backend development as a primary responsibility.
 
 **Q: Does Arun have experience with AWS?**
-A: Arun has exposure-level experience with AWS and is currently preparing for the AWS Certified Solutions Architect Associate (SAA-C03) certification. He does not have documented professional project experience with AWS services. AWS is in his learning journey.
+A: Arun holds the AWS Certified Solutions Architect Associate (SAA-C03) certification, covering compute, storage, networking, database, and security architecture on AWS. He has exposure-level hands-on knowledge of AWS alongside his certification.
 
 **Q: Does Arun have experience with Python?**
 A: Arun's resume does not list Python as a professional skill. His primary development language is TypeScript with Angular.
@@ -68,9 +68,10 @@ A: Arun holds a B.E. in Electronics and Communication Engineering from M. Kumara
 
 **Q: What certifications does Arun have?**
 A: Arun has the following certifications:
-1. Kubernetes and Cloud Native Associate (KCNA) – Cloud Native Computing Foundation (CNCF)
-2. Prompt Engineering for Generative AI – Udemy
-3. AWS Certified Solutions Architect Associate (SAA-C03) – In Progress
+1. Claude Certified Associate - Foundation – Anthropic
+2. Kubernetes and Cloud Native Associate (KCNA) – Cloud Native Computing Foundation (CNCF)
+3. Prompt Engineering for Generative AI – Udemy
+4. AWS Certified Solutions Architect Associate (SAA-C03) – Amazon Web Services (AWS)
 
 ## Strengths
 
@@ -81,7 +82,7 @@ A: Based on his professional experience, Arun's key strengths include:
 3. Performance optimization (20% page load reduction, virtual scrolling, Web Workers)
 4. Strong collaboration skills in cross-functional Agile teams
 5. CI/CD and automation experience (30% deployment effort reduction)
-6. Continuous learning (Claude Certified Associate - Foundation, KCNA certified, AWS certification in progress, GenAI hackathon participation)
+6. Continuous learning (Claude Certified Associate - Foundation, KCNA certified, AWS SAA-C03 certified, GenAI hackathon participation)
 
 **Q: What is Arun's experience with Prompt Engineering and Claude Code?**
 A: Arun possesses hands-on expertise in Prompt Engineering across both development acceleration and production LLM applications:
@@ -94,5 +95,5 @@ A: Arun holds the following industry credentials:
 1. **Claude Certified Associate - Foundation** (Anthropic) - Validating Claude architecture, prompt engineering strategies, context management, and safety guardrails.
 2. **Kubernetes and Cloud Native Associate (KCNA)** (Cloud Native Computing Foundation) - Container orchestration and cloud-native architecture.
 3. **Prompt Engineering for Generative AI** (Udemy) - In-context learning, CoT, and LLM orchestration.
-4. **AWS Certified Solutions Architect Associate (SAA-C03)** - Currently in progress.
+4. **AWS Certified Solutions Architect Associate (SAA-C03)** (Amazon Web Services) - Designing distributed, scalable, and fault-tolerant cloud architectures on AWS.
 

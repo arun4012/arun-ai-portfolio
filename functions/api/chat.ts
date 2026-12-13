@@ -48,7 +48,7 @@ const STRUCTURED_PROFILE = {
     'Claude Certified Associate - Foundation (Anthropic)',
     'Kubernetes and Cloud Native Associate (KCNA) - Cloud Native Computing Foundation (CNCF)',
     'Prompt Engineering for Generative AI - Udemy',
-    'AWS Certified Solutions Architect Associate (SAA-C03) - Currently in progress'
+    'AWS Certified Solutions Architect Associate (SAA-C03) - Amazon Web Services (AWS)'
   ],
   topSkills: [
     'Angular (15–21)',
@@ -180,7 +180,7 @@ function getDeterministicFallbackAnswer(question: string): { answer: string; sou
         `• **Claude Certified Associate - Foundation:** Issued by Anthropic — validates core competencies in Claude model architecture, prompt engineering strategies, context management, and AI agent workflows.\n` +
         `• **Kubernetes and Cloud Native Associate (KCNA):** Issued by Cloud Native Computing Foundation (CNCF) — validates cloud-native architecture and container orchestration.\n` +
         `• **Prompt Engineering for Generative AI:** Issued by Udemy — covers LLM orchestration, chain-of-thought, and RAG architectures.\n` +
-        `• **AWS Certified Solutions Architect – Associate (SAA-C03):** Currently in progress, focusing on scalable cloud system design.`,
+        `• **AWS Certified Solutions Architect – Associate (SAA-C03):** Issued by Amazon Web Services (AWS) — validates designing resilient, scalable, and secure cloud architectures on AWS.`,
       sources: ['certifications']
     };
   }

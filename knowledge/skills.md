@@ -58,7 +58,7 @@
 ## CI/CD & Cloud (Exposure/Learning)
 - **GitHub Actions:** Automated builds and deployments
 - **JFrog Artifactory:** Release bundle management
-- **AWS:** Learning journey (SAA-C03 certification in progress)
+- **AWS:** Certified Solutions Architect – Associate (SAA-C03)
 
 ## Tools & Practices (Professional Experience)
 - Visual Studio Code
@@ -74,7 +74,7 @@
 
 ## Cloud & DevOps (Learning/Certification)
 - **Kubernetes:** KCNA certified (Cloud Native Computing Foundation)
-- **AWS:** Solutions Architect Associate certification in progress
+- **AWS:** Certified Solutions Architect – Associate (SAA-C03) (Amazon Web Services)
 - **Cloudflare:** Workers AI, Pages, edge compute (used in this portfolio project)
 
 ## Generative AI & Prompt Engineering (Professional & Applied Experience)

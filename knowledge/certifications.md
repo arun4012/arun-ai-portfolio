@@ -17,6 +17,6 @@
 
 ## 4. AWS Certified Solutions Architect Associate (SAA-C03)
 - **Issuing Organization:** Amazon Web Services (AWS)
-- **Status:** In Progress
-- **Description:** Validates the ability to design distributed systems on AWS, covering compute, storage, networking, database, and security services. Currently preparing for the exam.
+- **Status:** Completed
+- **Description:** Validates the ability to design distributed, scalable, and fault-tolerant systems on AWS, covering compute, storage, networking, database, and security services.
 

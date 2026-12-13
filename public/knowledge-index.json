@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-20T14:06:08.695Z",
+  "generated": "2026-12-13T12:45:48.746Z",
   "embeddingModel": "@cf/baai/bge-base-en-v1.5",
   "totalChunks": 80,
   "hasRealEmbeddings": false,
@@ -30,7 +30,7 @@
       "id": "certifications-4.-aws-certified-solutions-architect-associate-(saa-c03)-0",
       "source": "certifications",
       "section": "4. AWS Certified Solutions Architect Associate (SAA-C03)",
-      "text": "- **Issuing Organization:** Amazon Web Services (AWS)\n- **Status:** In Progress\n- **Description:** Validates the ability to design distributed systems on AWS, covering compute, storage, networking, database, and security services. Currently preparing for the exam.",
+      "text": "- **Issuing Organization:** Amazon Web Services (AWS)\n- **Status:** Completed\n- **Description:** Validates the ability to design distributed, scalable, and fault-tolerant systems on AWS, covering compute, storage, networking, database, and security services.",
       "embedding": []
     },
     {
@@ -219,14 +219,14 @@
       "id": "faq-technical-skills-4",
       "source": "faq",
       "section": "Technical Skills",
-      "text": "**Q: Does Arun have experience with AWS?**\nA: Arun has exposure-level experience with AWS and is currently preparing for the AWS Certified Solutions Architect Associate (SAA-C03) certification. He does not have documented professional project experience with AWS services. AWS is in his learning journey.",
+      "text": "**Q: Does Arun have experience with AWS?**\nA: Arun holds the AWS Certified Solutions Architect Associate (SAA-C03) certification, covering compute, storage, networking, database, and security architecture on AWS. He has exposure-level hands-on knowledge of AWS alongside his certification.\n\n**Q: Does Arun have experience with Python?**\nA: Arun's resume does not list Python as a professional skill.",
       "embedding": []
     },
     {
       "id": "faq-technical-skills-5",
       "source": "faq",
       "section": "Technical Skills",
-      "text": "**Q: Does Arun have experience with Python?**\nA: Arun's resume does not list Python as a professional skill. His primary development language is TypeScript with Angular.",
+      "text": "His primary development language is TypeScript with Angular.",
       "embedding": []
     },
     {
@@ -254,7 +254,7 @@
       "id": "faq-certifications-0",
       "source": "faq",
       "section": "Certifications",
-      "text": "**Q: What certifications does Arun have?**\nA: Arun has the following certifications:\n1. Kubernetes and Cloud Native Associate (KCNA) – Cloud Native Computing Foundation (CNCF)\n2. Prompt Engineering for Generative AI – Udemy\n3. AWS Certified Solutions Architect Associate (SAA-C03) – In Progress",
+      "text": "**Q: What certifications does Arun have?**\nA: Arun has the following certifications:\n1. Claude Certified Associate - Foundation – Anthropic\n2. Kubernetes and Cloud Native Associate (KCNA) – Cloud Native Computing Foundation (CNCF)\n3. Prompt Engineering for Generative AI – Udemy\n4. AWS Certified Solutions Architect Associate (SAA-C03) – Amazon Web Services (AWS)",
       "embedding": []
     },
     {
@@ -268,14 +268,14 @@
       "id": "faq-strengths-1",
       "source": "faq",
       "section": "Strengths",
-      "text": "CI/CD and automation experience (30% deployment effort reduction)\n6. Continuous learning (Claude Certified Associate - Foundation, KCNA certified, AWS certification in progress, GenAI hackathon participation)\n\n**Q: What is Arun's experience with Prompt Engineering and Claude Code?**\nA: Arun possesses hands-on expertise in Prompt Engineering across both development acceleration and production LLM",
+      "text": "CI/CD and automation experience (30% deployment effort reduction)\n6. Continuous learning (Claude Certified Associate - Foundation, KCNA certified, AWS SAA-C03 certified, GenAI hackathon participation)\n\n**Q: What is Arun's experience with Prompt Engineering and Claude Code?**\nA: Arun possesses hands-on expertise in Prompt Engineering across both development acceleration and production LLM applicat",
       "embedding": []
     },
     {
       "id": "faq-strengths-2",
       "source": "faq",
       "section": "Strengths",
-      "text": "applications:\n1. **Development Acceleration:** Uses Claude Code and GitHub Copilot extensively with structured prompt techniques (Chain-of-Thought, few-shot decomposition) to parse legacy codebases, scaffold Angular components, and generate comprehensive unit test suites.\n2.",
+      "text": "ions:\n1. **Development Acceleration:** Uses Claude Code and GitHub Copilot extensively with structured prompt techniques (Chain-of-Thought, few-shot decomposition) to parse legacy codebases, scaffold Angular components, and generate comprehensive unit test suites.\n2.",
       "embedding": []
     },
     {
@@ -303,7 +303,7 @@
       "id": "faq-strengths-6",
       "source": "faq",
       "section": "Strengths",
-      "text": "**Prompt Engineering for Generative AI** (Udemy) - In-context learning, CoT, and LLM orchestration.\n4. **AWS Certified Solutions Architect Associate (SAA-C03)** - Currently in progress.",
+      "text": "**Prompt Engineering for Generative AI** (Udemy) - In-context learning, CoT, and LLM orchestration.\n4. **AWS Certified Solutions Architect Associate (SAA-C03)** (Amazon Web Services) - Designing distributed, scalable, and fault-tolerant cloud architectures on AWS.",
       "embedding": []
     },
     {
@@ -520,7 +520,7 @@
       "id": "skills-ci/cd-&-cloud-(exposure/learning)-0",
       "source": "skills",
       "section": "CI/CD & Cloud (Exposure/Learning)",
-      "text": "- **GitHub Actions:** Automated builds and deployments\n- **JFrog Artifactory:** Release bundle management\n- **AWS:** Learning journey (SAA-C03 certification in progress)",
+      "text": "- **GitHub Actions:** Automated builds and deployments\n- **JFrog Artifactory:** Release bundle management\n- **AWS:** Certified Solutions Architect – Associate (SAA-C03)",
       "embedding": []
     },
     {
@@ -548,7 +548,7 @@
       "id": "skills-cloud-&-devops-(learning/certification)-0",
       "source": "skills",
       "section": "Cloud & DevOps (Learning/Certification)",
-      "text": "- **Kubernetes:** KCNA certified (Cloud Native Computing Foundation)\n- **AWS:** Solutions Architect Associate certification in progress\n- **Cloudflare:** Workers AI, Pages, edge compute (used in this portfolio project)",
+      "text": "- **Kubernetes:** KCNA certified (Cloud Native Computing Foundation)\n- **AWS:** Certified Solutions Architect – Associate (SAA-C03) (Amazon Web Services)\n- **Cloudflare:** Workers AI, Pages, edge compute (used in this portfolio project)",
       "embedding": []
     },
     {

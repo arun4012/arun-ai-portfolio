@@ -99,7 +99,7 @@ export class PortfolioDataService {
       icon: 'cloud',
       skills: [
         { name: 'Kubernetes (KCNA)', items: ['Containers', 'Orchestration', 'CNCF'], level: 'learning' },
-        { name: 'AWS', items: ['SAA-C03 In Progress', 'Cloud Fundamentals'], level: 'learning' },
+        { name: 'AWS', items: ['SAA-C03 Certified', 'Cloud Fundamentals'], level: 'learning' },
       ],
     },
     {
@@ -306,9 +306,9 @@ KNOWLEDGE CONTEXT:
     {
       name: 'AWS Certified Solutions Architect Associate (SAA-C03)',
       issuer: 'Amazon Web Services (AWS)',
-      status: 'in-progress',
+      status: 'completed',
       description:
-        'Validates design of distributed systems on AWS. Currently preparing for the exam.',
+        'Validates the ability to design distributed, scalable, and fault-tolerant systems on AWS across compute, storage, networking, database, and security services.',
     },
   ];
 
