@@ -24,6 +24,45 @@ body {
 /* Selection */
 ::selection { @apply bg-cyan-500/30 text-cyan-100; }
 
+/* Accessible keyboard focus indicators */
+a,
+button,
+input,
+textarea,
+section[id],
+[tabindex] {
+  scroll-margin-top: 84px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 60;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background-color: #22d3ee;
+  color: #020617;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
 /* Gradient text utility */
 .gradient-text {
   @apply bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent;

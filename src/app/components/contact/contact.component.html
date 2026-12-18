@@ -5,7 +5,7 @@
       Get In <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Touch</span>
     </h2>
     <p class="text-slate-400 text-lg max-w-xl mx-auto">
-      Open to new opportunities. Let's connect!
+      Open to new opportunities. Let's connect.
     </p>
   </div>
 
@@ -38,8 +38,8 @@
             <!-- Text -->
             <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">{{ link.label }}</span>
-                <span class="text-xs text-slate-500 hidden sm:inline">{{ link.description }}</span>
+                <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">{{ link.label }}</span>
+                <span class="text-xs text-slate-400 hidden sm:inline">{{ link.description }}</span>
               </div>
               <p class="text-sm font-medium text-slate-200 truncate mt-0.5 group-hover:text-cyan-300 transition-colors duration-150">
                 {{ link.value }}
@@ -49,16 +49,16 @@
 
           <!-- Quick Action Buttons for Email on Desktop & Mobile -->
           @if (link.icon === 'mail') {
-            <div class="flex items-center gap-2 pt-2 sm:pt-0 border-t border-slate-700/50 sm:border-t-0 shrink-0" (click)="$event.stopPropagation()">
+            <div class="flex items-center gap-2.5 pt-2 sm:pt-0 border-t border-slate-700/50 sm:border-t-0 shrink-0" (click)="$event.stopPropagation()">
               <button
                 type="button"
                 (click)="copyEmail($event)"
-                class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer flex items-center justify-center gap-1.5"
-                [ngClass]="copied ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' : 'bg-slate-700/60 hover:bg-slate-700 text-slate-300 hover:text-white border-slate-600/50'"
+                class="flex-1 sm:flex-initial min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-lg text-xs font-medium border transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                [ngClass]="copied ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border-cyan-500/40'"
                 title="Copy Email Address">
                 @if (copied) {
                   <lucide-icon [img]="CheckIcon" [size]="14"></lucide-icon>
-                  <span>Copied!</span>
+                  <span>Copied</span>
                 } @else {
                   <lucide-icon [img]="CopyIcon" [size]="14"></lucide-icon>
                   <span>Copy</span>
@@ -68,7 +68,7 @@
               <button
                 type="button"
                 (click)="openGmail($event)"
-                class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-medium bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 transition-all cursor-pointer flex items-center justify-center gap-1.5"
+                class="flex-1 sm:flex-initial min-h-[44px] sm:min-h-[38px] px-3.5 py-2 rounded-lg text-xs font-medium bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 transition-all cursor-pointer flex items-center justify-center gap-1.5"
                 title="Open in Gmail">
                 <span>Gmail</span>
                 <lucide-icon [img]="ExternalLinkIcon" [size]="12"></lucide-icon>
@@ -81,8 +81,8 @@
       <!-- Availability notice -->
       <div class="flex items-center gap-3 mt-2 px-2">
         <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse shrink-0"></div>
-        <p class="text-sm text-slate-400">
-          Actively exploring new opportunities — feel free to reach out!
+        <p class="text-sm text-slate-300">
+          Actively exploring new opportunities — feel free to reach out.
         </p>
       </div>
     </div>
@@ -94,29 +94,29 @@
       <!-- Profile details -->
       <div class="flex flex-col gap-3">
         <div class="flex items-start gap-3">
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider w-24 shrink-0 mt-0.5">Name</span>
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider w-24 shrink-0 mt-0.5">Name</span>
           <span class="text-sm font-medium text-slate-200">{{ data.profile.name }}</span>
         </div>
         <div class="flex items-start gap-3">
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider w-24 shrink-0 mt-0.5">Role</span>
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider w-24 shrink-0 mt-0.5">Role</span>
           <span class="text-sm font-medium text-slate-200">{{ data.profile.designation }}</span>
         </div>
         <div class="flex items-start gap-3">
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider w-24 shrink-0 mt-0.5">Location</span>
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider w-24 shrink-0 mt-0.5">Location</span>
           <div class="flex items-center gap-1.5">
             <lucide-icon [img]="MapPinIcon" [size]="13" class="text-slate-400 shrink-0"></lucide-icon>
             <span class="text-sm font-medium text-slate-200">{{ data.profile.location }}</span>
           </div>
         </div>
         <div class="flex items-start gap-3">
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider w-24 shrink-0 mt-0.5">Notice</span>
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider w-24 shrink-0 mt-0.5">Notice</span>
           <div class="flex items-center gap-1.5">
             <lucide-icon [img]="ClockIcon" [size]="13" class="text-amber-400 shrink-0"></lucide-icon>
             <span class="text-sm font-medium text-slate-200">90 days</span>
           </div>
         </div>
         <div class="flex items-start gap-3">
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider w-24 shrink-0 mt-0.5">Availability</span>
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider w-24 shrink-0 mt-0.5">Availability</span>
           <span class="text-sm font-medium text-slate-300">Available after notice period</span>
         </div>
       </div>
@@ -126,13 +126,13 @@
         <a
             href="assets/Arun_Angular_Profile.pdf"
             download
-            class="inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-lg shadow-cyan-500/20 transition-all duration-200 hover:shadow-cyan-500/30 hover:-translate-y-0.5">
+            class="inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-xl font-semibold text-sm text-slate-950 bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 shadow-lg shadow-cyan-500/20 transition-all duration-200 hover:shadow-cyan-500/30 hover:-translate-y-0.5">
             <lucide-icon [img]="DownloadIcon" [size]="16"></lucide-icon>
             Download Resume
           </a>
 
         <!-- Note -->
-        <p class="text-xs text-slate-500 text-center leading-relaxed">
+        <p class="text-xs text-slate-400 text-center leading-relaxed">
           For the most current availability, please contact directly.
         </p>
       </div>

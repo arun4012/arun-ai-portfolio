@@ -83,7 +83,7 @@
                       </span>
                     }
                     @if (project.duration) {
-                      <span class="text-slate-500">{{ project.duration }}</span>
+                      <span class="text-slate-400">{{ project.duration }}</span>
                     }
                   </div>
                 </div>
@@ -95,8 +95,10 @@
               }
 
               <!-- Toggle -->
-              <button (click)="toggleExpand(i)"
-                      class="flex items-center gap-1 text-sm text-blue-400 hover:text-blue-300 transition-colors focus:outline-none">
+              <button type="button"
+                      (click)="toggleExpand(i)"
+                      [attr.aria-expanded]="expandedIndex === i"
+                      class="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 py-2 text-sm text-blue-400 hover:text-blue-300 transition-colors">
                 @if (expandedIndex === i) {
                   <lucide-icon [img]="ChevronUpIcon" [size]="16"></lucide-icon>
                   <span>Hide Details</span>
@@ -210,7 +212,8 @@
                           <button
                             type="button"
                             (click)="togglePromptTemplate(i)"
-                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-400 hover:text-purple-300 transition-colors focus:outline-none">
+                            [attr.aria-expanded]="!!showPromptTemplate[i]"
+                            class="min-h-[44px] sm:min-h-[36px] inline-flex items-center gap-1.5 py-2 text-xs font-semibold text-purple-300 hover:text-purple-200 transition-colors">
                             <lucide-icon [img]="TerminalIcon" [size]="14"></lucide-icon>
                             <span>{{ showPromptTemplate[i] ? 'Hide Live System Prompt Pattern' : 'Inspect Live System Prompt Pattern' }}</span>
                           </button>

@@ -16,13 +16,13 @@
       <div class="flex flex-col gap-8">
 
         <!-- Summary Paragraphs -->
-        <div class="flex flex-col gap-4 text-slate-400 text-base leading-relaxed">
+        <div class="flex flex-col gap-4 text-slate-300 text-base leading-relaxed">
           <p>
             {{ data.profile.summary }}
           </p>
           <p>
-            Passionate about crafting pixel-perfect, performant web applications, I bring a meticulous
-            approach to component architecture, reactive state management with RxJS, and robust REST API
+            Passionate about building fast, maintainable web applications, I focus on
+            modular component architecture, reactive state management with RxJS, and type-safe REST API
             integrations. My work at TCS has sharpened my ability to deliver scalable solutions under
             real-world enterprise constraints.
           </p>
@@ -39,7 +39,7 @@
               </div>
               <div class="min-w-0 flex-1">
                 <p class="text-xs uppercase tracking-wide"
-                   [ngClass]="item.fullWidth ? 'text-purple-400 font-semibold' : 'text-slate-500'">{{ item.label }}</p>
+                   [ngClass]="item.fullWidth ? 'text-purple-300 font-semibold' : 'text-slate-400'">{{ item.label }}</p>
                 <p class="text-sm text-slate-200 font-medium mt-0.5 break-words">{{ item.value }}</p>
               </div>
             </div>
@@ -76,7 +76,7 @@
         <!-- Mission / Quote Card -->
         <div class="rounded-2xl bg-gradient-to-br from-cyan-500/5 to-blue-500/5 border border-cyan-500/20 p-6">
           <div class="flex gap-3">
-            <span class="text-4xl text-cyan-500/40 font-serif leading-none select-none">&ldquo;</span>
+            <span class="text-4xl text-cyan-400/70 font-serif leading-none select-none" aria-hidden="true">&ldquo;</span>
             <div>
               <p class="text-slate-300 text-base leading-relaxed italic">
                 I believe great software is built at the intersection of clean code, thoughtful design,

@@ -1,10 +1,11 @@
 <!-- Floating Chat Button -->
 <button
+  type="button"
   (click)="toggleChat()"
-  class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600
-         shadow-lg shadow-cyan-500/30 flex items-center justify-center hover:scale-110 transition-transform
-         focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-offset-2 focus:ring-offset-slate-950"
+  class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600
+         shadow-lg shadow-cyan-500/30 flex items-center justify-center hover:scale-110 transition-transform"
   [attr.aria-label]="isOpen ? 'Close chat' : 'Open AI assistant'"
+  [attr.aria-expanded]="isOpen"
 >
   @if (isOpen) {
     <lucide-icon [img]="XIcon" [size]="24" class="text-white"></lucide-icon>
@@ -15,8 +16,9 @@
 
 <!-- Notification dot when closed -->
 @if (!isOpen) {
-  <div class="fixed bottom-[72px] right-6 z-50 w-5 h-5 rounded-full bg-green-400 border-2 border-slate-950
-              flex items-center justify-center">
+  <div aria-hidden="true"
+       class="fixed bottom-[64px] right-4 sm:bottom-[72px] sm:right-6 z-50 w-5 h-5 rounded-full bg-green-400 border-2 border-slate-950
+              flex items-center justify-center pointer-events-none">
     <lucide-icon [img]="SparklesIcon" [size]="10" class="text-slate-900"></lucide-icon>
   </div>
 }
@@ -44,14 +46,18 @@
       </div>
       <div class="flex items-center gap-1">
         <button
+          type="button"
           (click)="clearConversation()"
+          aria-label="Clear conversation"
           class="p-1.5 text-slate-400 hover:text-red-400 hover:bg-slate-800 rounded-lg transition-colors"
           title="Clear conversation"
         >
           <lucide-icon [img]="Trash2Icon" [size]="16"></lucide-icon>
         </button>
         <button
+          type="button"
           (click)="closeChat()"
+          aria-label="Close chat"
           class="p-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-lg transition-colors"
         >
           <lucide-icon [img]="XIcon" [size]="16"></lucide-icon>
@@ -133,7 +139,7 @@
     <!-- Suggested Questions (only before first user message) -->
     @if (messages.length <= 1) {
       <div class="px-4 py-2 border-t border-slate-700/50">
-        <p class="text-xs text-slate-500 mb-2">Suggested questions:</p>
+        <p class="text-xs text-slate-400 mb-2">Suggested questions:</p>
         <div class="flex flex-wrap gap-1.5">
           @for (q of data.suggestedQuestions.slice(0, 4); track q.text) {
             <button
@@ -164,16 +170,18 @@
           [disabled]="isLoading"
         ></textarea>
         <button
+          type="button"
           (click)="sendMessage()"
+          aria-label="Send message"
           [disabled]="!userInput.trim() || isLoading"
-          class="flex-shrink-0 w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600
+          class="flex-shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600
                  flex items-center justify-center hover:from-cyan-400 hover:to-blue-500 transition-all
                  disabled:opacity-40 disabled:cursor-not-allowed"
         >
           <lucide-icon [img]="SendIcon" [size]="18" class="text-white"></lucide-icon>
         </button>
       </div>
-      <p class="text-xs text-slate-600 mt-1 text-center">
+      <p class="text-xs text-slate-400 mt-1 text-center">
         AI responses are based on verified portfolio information
       </p>
     </div>
