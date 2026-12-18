@@ -1,57 +1,61 @@
-<footer class="bg-slate-950 border-t border-slate-800">
-
-  <!-- Top divider glow -->
-  <div class="h-px w-full bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent"></div>
-
-  <div class="container mx-auto px-6 pt-10 pb-24 sm:pb-10 max-w-6xl">
-
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
-
-      <!-- Brand / Name -->
-      <div class="flex flex-col items-center sm:items-start gap-1">
-        <span class="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
-          {{ data.profile.name }}
-        </span>
-        <span class="text-xs text-slate-400">Angular Developer · Front-End Engineer</span>
-      </div>
-
-      <!-- Social Icon Links -->
-      <div class="flex items-center gap-3">
-
-        <a [href]="data.profile.github" target="_blank" rel="noopener" aria-label="GitHub"
-           class="flex items-center justify-center w-11 h-11 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700/50 hover:border-cyan-500/30 transition-all">
-          <lucide-icon [img]="GithubIcon" [size]="18"></lucide-icon>
-        </a>
-
-        <a [href]="data.profile.linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"
-           class="flex items-center justify-center w-11 h-11 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-blue-400 border border-slate-700/50 hover:border-blue-500/30 transition-all">
-          <lucide-icon [img]="LinkedinIcon" [size]="18"></lucide-icon>
-        </a>
-
-        <a href="mailto:{{ data.profile.email }}" aria-label="Email"
-           class="flex items-center justify-center w-11 h-11 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-cyan-400 border border-slate-700/50 hover:border-cyan-500/30 transition-all">
-          <lucide-icon [img]="MailIcon" [size]="18"></lucide-icon>
-        </a>
-
-      </div>
-
+<div class="wrap">
+  <div class="closing__cta close--type">
+    <div class="section-head">
+      <h2 id="close-h">Hire an Angular and AI engineer</h2>
+      <p class="t-small muted">90-day notice period · Salem &amp; Chennai, India.</p>
     </div>
-
-    <!-- Divider -->
-    <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-
-      <!-- Copyright -->
-      <span>
-        &copy; {{ currentYear }} {{ data.profile.name }} &middot; Angular &amp; Cloudflare Workers AI
-      </span>
-
-      <!-- Location & Availability -->
-      <span>
-        {{ data.profile.location }} &middot; {{ data.profile.availability }}
-      </span>
-
-    </div>
-
+    <a class="btn btn--primary btn--xl btn--wide" href="assets/Arun_Angular_Profile.pdf" download>
+      Download resume
+      <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+        <path class="m-arrow__stem" d="M1 6h8"/>
+        <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/>
+      </svg>
+    </a>
   </div>
 
-</footer>
+  <div class="closing__links">
+    <div class="grid">
+      <div class="span-4 stack-4">
+        <a class="nav__logo" href="#top">
+          <span class="mark" data-mark="arc" aria-hidden="true"></span>
+          {{ data.profile.name }}
+        </a>
+        <p class="footer__lede">Angular and edge AI engineering.</p>
+      </div>
+      <div class="span-2 footer__col">
+        <h3>Assistant</h3>
+        <ul>
+          <li><a href="#assistant">RAG portfolio chat</a></li>
+          <li><a href="#architecture">Edge worker flow</a></li>
+        </ul>
+      </div>
+      <div class="span-2 footer__col">
+        <h3>Skills</h3>
+        <ul>
+          <li><a href="#features">Angular 15–21</a></li>
+          <li><a href="#features">CI/CD &amp; Testing</a></li>
+        </ul>
+      </div>
+      <div class="span-2 footer__col">
+        <h3>Experience</h3>
+        <ul>
+          <li><a href="#experience">TCS Prudential</a></li>
+          <li><a href="#experience">Certifications</a></li>
+        </ul>
+      </div>
+      <div class="span-2 footer__col">
+        <h3>Connect</h3>
+        <ul>
+          <li><a [href]="data.profile.linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a [href]="data.profile.github" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <span>&copy; {{ currentYear }} Arun Arivalagan &middot; Logos are trademarks of their owners</span>
+      <div class="socials"></div>
+    </div>
+  </div>
+</div>
