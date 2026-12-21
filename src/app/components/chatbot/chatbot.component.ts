@@ -1,14 +1,15 @@
 import { Component, OnInit, ViewChild, ElementRef, AfterViewChecked } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { LucideAngularModule, MessageCircle, X, Send, Trash2, Bot, User, Sparkles, ChevronDown, Loader } from 'lucide-angular';
 import { ChatService } from '../../services/chat.service';
 import { PortfolioDataService } from '../../services/portfolio-data.service';
 import { ChatMessage } from '../../models/portfolio.models';
 
 @Component({
-  selector: 'section[appChatbot]',
+  selector: 'app-chatbot',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, NgClass, FormsModule, LucideAngularModule],
   templateUrl: './chatbot.component.html',
   styleUrl: './chatbot.component.css',
 })
@@ -16,27 +17,26 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
   @ViewChild('messagesContainer') messagesContainer!: ElementRef;
   @ViewChild('inputField') inputField!: ElementRef;
 
+  readonly MessageCircleIcon = MessageCircle;
+  readonly XIcon = X;
+  readonly SendIcon = Send;
+  readonly Trash2Icon = Trash2;
+  readonly BotIcon = Bot;
+  readonly UserIcon = User;
+  readonly SparklesIcon = Sparkles;
+  readonly ChevronDownIcon = ChevronDown;
+  readonly LoaderIcon = Loader;
+
+  isOpen = false;
   userInput = '';
-  activeQuestion = '';
   messages: ChatMessage[] = [];
   isLoading = false;
   private shouldScrollToBottom = false;
 
-  readonly topicTags = [
-    'Overview',
-    'Prompt Eng',
-    'Angular',
-    'Project',
-    'Credentials',
-    'Notice',
-    'Stack',
-    'Contact',
-  ];
-
   constructor(
     public chatService: ChatService,
     public data: PortfolioDataService
-  ) {}
+  ) { }
 
   ngOnInit() {
     this.addWelcomeMessage();
@@ -52,21 +52,29 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
   private addWelcomeMessage() {
     this.messages.push({
       role: 'assistant',
-      content:
-        'Ask about Arun Arivalagan’s Angular 15–21 work at TCS, AWS SAA-C03 and Anthropic certifications, RAG architecture, or 90-day notice period.',
+      content: `Hi! I'm Arun's AI portfolio assistant. You can ask me about his professional background, Angular experience, technical skills, projects, certifications and career availability.`,
       timestamp: new Date(),
-      sources: ['profile', 'experience'],
     });
+  }
+
+  toggleChat() {
+    this.isOpen = !this.isOpen;
+    if (this.isOpen) {
+      setTimeout(() => this.inputField?.nativeElement.focus(), 100);
+      this.shouldScrollToBottom = true;
+    }
+  }
+
+  closeChat() {
+    this.isOpen = false;
   }
 
   clearConversation() {
     this.messages = [];
-    this.activeQuestion = '';
     this.addWelcomeMessage();
   }
 
   askSuggestedQuestion(question: string) {
-    this.activeQuestion = question;
     this.userInput = question;
     this.sendMessage();
   }
@@ -75,7 +83,6 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
     const question = this.userInput.trim();
     if (!question || this.isLoading) return;
 
-    this.activeQuestion = question;
     this.messages.push({
       role: 'user',
       content: question,
@@ -86,6 +93,7 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
     this.isLoading = true;
     this.shouldScrollToBottom = true;
 
+    // Add loading placeholder
     const loadingMsg: ChatMessage = {
       role: 'assistant',
       content: '',
@@ -115,7 +123,7 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
         if (idx !== -1) {
           this.messages[idx] = {
             role: 'assistant',
-            content: err.message || 'Unable to reach the edge worker right now. Try again shortly.',
+            content: err.message || 'Something went wrong. Please try again.',
             timestamp: new Date(),
             isError: true,
           };
@@ -139,7 +147,7 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
       if (container) {
         container.scrollTop = container.scrollHeight;
       }
-    } catch {}
+    } catch { }
   }
 
   trackByIndex(index: number) {

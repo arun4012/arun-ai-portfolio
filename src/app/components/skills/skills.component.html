@@ -1,154 +1,71 @@
-<div class="wrap">
-  <div class="group">
-    <div class="section-head">
-      <h2 id="features-h">
-        Frontend engineering and AI workflows.
-        <span class="muted">Delivered across enterprise systems.</span>
-      </h2>
-    </div>
-    <div class="grid">
-      <!-- Card 1: Legacy Migration Diff -->
-      <article class="card card--row card--open span-6">
-        <h3>Migrates .NET to Angular 21</h3>
-        <p>Rebuilds ASP.NET WebForms into 40+ reusable Angular components with RxJS services.</p>
-        <div class="panel" data-fx="painterly-landscape" data-fx-seed="11" data-fx-params='{"drift":0,"calmY":1}'>
-          <div class="stage">
-            <div class="at-corner fit" style="--fit-max: 500px; --ax: 24px; --ay: 28px; --ay-sm: 12px" data-ui-loop>
-              <div class="ui ui-panel ui-diff" data-ui="diff-review">
-                <div class="ui-diff__head">
-                  <svg class="ui-icon ui-diff__fold" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.25 3.5 3.5 3.5-3.5"/></svg>
-                  <span class="ui-diff__tool" aria-hidden="true"><img src="assets/icons/typescript.svg" alt=""></span>
-                  <span class="ui-diff__repo">ecm/portal</span><i class="ui-diff__slash" aria-hidden="true">/</i>
-                  <span class="ui-diff__path"><span class="ui-diff__dir">import/</span><b>batch.ts</b></span>
-                  <span class="ui-spacer"></span>
-                  <span class="ui-diff__stat"><b class="is-add"><span class="ui-diff__was">+6</span><span class="ui-diff__now">+8</span></b><b class="is-del"><span class="ui-diff__was">&minus;4</span><span class="ui-diff__now">&minus;5</span></b><span class="ui-diff__bar" aria-hidden="true"><i class="is-add"></i><i class="is-add"></i><i class="is-add"></i><i class="is-del"></i></span></span>
-                </div>
-                <div class="ui-diff__hunk"><span>&#64;&#64; -24,9 +24,11 &#64;&#64;</span> <em class="ui-diff__sig">loadBatch(id: string)</em></div>
-                <div class="ui-diff__lines">
-                  <div class="ui-diff__ln"><i>24</i><i>24</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span><span class="k">return</span> this.buSubject.<span class="f">pipe</span>(</span></div>
-                  <div class="ui-diff__ln is-del"><i>25</i><i></i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">    </span><span class="f">mergeMap</span>(id =&gt; this.api.<span class="f">fetchBatch</span>(id)),</span></div>
-                  <div class="ui-diff__ln is-add"><i></i><i>25</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">    </span><span class="f">switchMap</span>(id =&gt; this.api.<span class="f">fetchBatch</span>(id)),</span></div>
-                  <div class="ui-diff__ln is-target" data-diff-target><i>26</i><i>26</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span><span class="f">catchError</span>(() =&gt; <span class="f">of</span>([]))</span></div>
-                  <div class="ui-diff__sug" data-diff-sug><div class="ui-diff__ln is-add"><i></i><i>26</i><span class="ui-diff__code" data-i="2"><span class="ui-diff__ind">    </span><span class="f">retry</span>(1), <span class="f">catchError</span>(this.<span class="f">handleApiError</span>)</span></div></div>
-                  <div class="ui-diff__thread">
-                    <div class="ui-diff__by">
-                      <span class="ui-avatar" data-tone="1">AA</span>
-                      <span class="ui-diff__name">Arun A.</span>
-                      <span class="ui-diff__time">Review</span>
-                      <span class="ui-spacer"></span>
-                      <span class="ui-diff__act" data-diff-act>
-                        <button class="ui-btn ui-btn--sm ui-diff__apply" type="button" tabindex="-1" data-diff-apply><span class="ui-diff__lbl">Apply suggestion</span><i class="ui-diff__spin" aria-hidden="true"></i></button>
-                        <span class="ui-chip ui-diff__done"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 8.4 2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Applied</span>
-                      </span>
-                    </div>
-                    <div class="ui-diff__msg">Cancel stale REST calls on Business Unit switch.</div>
-                  </div>
-                  <div class="ui-diff__ln"><i>27</i><i>27</i><span class="ui-diff__code" data-i="1"><span class="ui-diff__ind">  </span>);</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
+<section id="skills" class="section-container bg-slate-900/50">
+  <!-- Section Header -->
+  <div class="text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">
+      Technical <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Skills</span>
+    </h2>
+    <p class="text-slate-400 text-lg max-w-xl mx-auto">
+      Technologies and tools I work with professionally
+    </p>
 
-      <!-- Card 2: Performance Stat -->
-      <article class="card card--row card--open span-6">
-        <h3>Cuts page load times by 20%</h3>
-        <p>Applies PreloadAllModules, OnPush change detection, CDK virtual scroll, and Web Workers.</p>
-        <div class="panel" data-fx="painterly-landscape" data-fx-seed="23" data-fx-params='{"drift":0,"calmY":1}'>
-          <div class="stage stage--fade-b">
-            <div class="at-rise fit to-edge" style="--fit-max: 400px; --ax: max(24px, 50% - 200px); --ay: 48px; --ay-sm: 24px">
-              <div class="ui ui-panel ui-stat" data-ui="stat" data-from="12" data-to="20" data-suffix="%" data-ui-opts='{"fill":true}'>
-                <div class="ui-stat__head">
-                  <div class="ui-stat__top">
-                    <span class="ui-stat__label">Page load reduction</span>
-                    <span class="ui-stat__range">Angular SPA</span>
-                  </div>
-                  <div class="ui-stat__line">
-                    <span class="ui-stat__num" data-stat-num>20%</span>
-                    <span class="ui-chip ui-chip--plain ui-stat__delta">OnPush + CDK</span>
-                    <span class="ui-stat__sub">vs. legacy .NET postbacks</span>
-                  </div>
-                </div>
-                <div class="ui-stat__chart">
-                  <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
-                    <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
-                    <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
-                    <g class="ui-stat__bars">
-                      <rect rx="3" x="0.00" y="62" width="21.14" height="58"/><rect rx="3" x="29.14" y="56" width="21.14" height="64"/><rect rx="3" x="58.29" y="52" width="21.14" height="68"/><rect rx="3" x="87.43" y="48" width="21.14" height="72"/><rect rx="3" x="116.57" y="44" width="21.14" height="76"/><rect rx="3" x="145.71" y="40" width="21.14" height="80"/><rect rx="3" x="174.86" y="36" width="21.14" height="84"/><rect rx="3" x="204.00" y="32" width="21.14" height="88"/><rect rx="3" x="233.14" y="28" width="21.14" height="92"/><rect rx="3" x="262.29" y="24" width="21.14" height="96"/><rect rx="3" x="291.43" y="20" width="21.14" height="100"/><rect rx="3" x="320.57" y="18" width="21.14" height="102"/><rect rx="3" x="349.71" y="16" width="21.14" height="104"/><rect rx="3" x="378.86" y="12" width="21.14" height="108"/>
-                    </g>
-                  </svg>
-                  <div class="ui-stat__axis" aria-hidden="true"><span>WebForms</span><span>Lazy Load</span><span>Web Worker</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </article>
+    <!-- Legend -->
+    <div class="flex flex-wrap justify-center gap-3 mt-6">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border bg-cyan-500/10 border-cyan-500/30 text-cyan-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+        Professional
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border bg-amber-500/10 border-amber-500/30 text-amber-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+        Learning
+      </span>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border bg-slate-500/10 border-slate-500/30 text-slate-400">
+        <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+        Basic
+      </span>
     </div>
   </div>
 
-  <div class="grid">
-    <!-- Card 3: CI/CD Pipeline -->
-    <article class="card card--row card--open span-6">
-      <h3>Automates Angular CI/CD releases</h3>
-      <p>Ships Jasmine unit tests via GitHub Actions and JFrog, cutting manual deploy effort by 30%.</p>
-      <div class="panel" data-fx="painterly-landscape" data-fx-seed="37" data-fx-params='{"drift":0,"calmY":1}'>
-        <div class="stage">
-          <div class="at-rise fit" style="--fit-max: 420px; --ax: max(24px, 50% - 210px); --ay: 24px; --ay-sm: 14px">
-            <div class="ui ui-panel ui-pipe" data-ui="pipeline-board">
-              <div class="ui-pipe__head">
-                <svg class="ui-icon ui-pipe__branch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.5"/><circle cx="4.5" cy="12.5" r="1.5"/><circle cx="11.5" cy="5" r="1.5"/><path d="M4.5 5v6M11.5 6.5c0 2.6-2.2 3.6-5.6 4.6"/></svg>
-                <span class="ui-pipe__repo">arun4012/portfolio</span><i class="ui-pipe__slash">/</i><code class="ui-pipe__ref">main</code>
-                <span class="ui-pipe__run">#bc49</span>
-                <span class="ui-spacer"></span>
-                <span class="ui-pipe__total"><span data-pipe-total>56s</span></span>
-                <span class="ui-chip ui-chip--ink ui-chip--live ui-pipe__chip" data-pipe-chip data-done="Passed">Running</span>
-              </div>
-              <div class="ui-pipe__commit">
-                <span class="ui-avatar" data-tone="2">AA</span>
-                <span class="ui-pipe__msg">Deploy edge worker bundle</span>
-                <code class="ui-pipe__sha">bc49776</code>
-                <button class="ui-btn ui-btn--ghost ui-btn--sm ui-pipe__btn" type="button" tabindex="-1" data-pipe-btn data-done="Re-run">Cancel</button>
-              </div>
-              <ol class="ui-pipe__steps">
-                <li class="ui-pipe__step is-done" data-step="checkout"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/icons/git.svg" alt=""></span><span class="ui-pipe__nm">Checkout</span></span><code class="ui-pipe__cmd">git fetch</code><span class="ui-pipe__time" data-time>3s</span><span class="ui-pipe__bar"><i></i></span></li>
-                <li class="ui-pipe__step is-done" data-step="install"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/icons/npm.svg" alt=""></span><span class="ui-pipe__nm">Install</span></span><code class="ui-pipe__cmd">npm ci</code><span class="ui-pipe__time" data-time>18s</span><span class="ui-pipe__bar"><i></i></span></li>
-                <li class="ui-pipe__step is-run" data-step="test" style="--k:0.6"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/icons/angular.svg" alt=""></span><span class="ui-pipe__nm">Build</span></span><code class="ui-pipe__cmd">ng build</code><span class="ui-pipe__time" data-time="24s">24s</span><span class="ui-pipe__bar"><i></i></span></li>
-                <li class="ui-pipe__step" data-step="build"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/icons/nodejs.svg" alt=""></span><span class="ui-pipe__nm">Index</span></span><code class="ui-pipe__cmd">generate-index</code><span class="ui-pipe__time" data-time="4s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
-                <li class="ui-pipe__step" data-step="deploy"><span class="ui-pipe__ico"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-pipe__name"><span class="ui-pipe__tool" aria-hidden="true"><img src="assets/icons/cloudflare.svg" alt=""></span><span class="ui-pipe__nm">Edge</span></span><code class="ui-pipe__cmd">wrangler deploy</code><span class="ui-pipe__time" data-time="7s">Queued</span><span class="ui-pipe__bar"><i></i></span></li>
-              </ol>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
+  <!-- Skills Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    @for (category of data.skillCategories; track category.category) {
+      <div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-5 flex flex-col gap-4 hover:border-slate-600/60 transition-colors duration-200">
 
-    <!-- Card 4: AI Guardrails Checklist -->
-    <article class="card card--row card--open span-6">
-      <h3>Grounds 80-chunk RAG responses</h3>
-      <p>Pairs Anthropic Claude prompt engineering with Cloudflare Workers AI and deterministic fallback handlers.</p>
-      <div class="panel" data-fx="painterly-landscape" data-fx-seed="51" data-fx-params='{"drift":0,"calmY":1}'>
-        <div class="stage stage--fade-b">
-          <div class="at-rise fit" style="--fit-max: 380px; --ax: max(24px, 50% - 190px); --ay: calc(100% - 188px); --ay-sm: 24px">
-            <div class="ui ui-panel ui-checks" data-ui="checklist">
-              <div class="ui-checks__head">
-                <div class="ui-title">RAG guardrails</div>
-                <span class="ui-spacer"></span>
-                <div class="ui-meta" data-checks-count>4 of 5</div>
-              </div>
-              <div class="ui-checks__bar"><i data-checks-bar style="--k:0.8"></i></div>
-              <ul class="ui-checks__list">
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Split markdown into 80 chunks</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Lock 90-day notice ground truth</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Inject top 3 chunks at 0.3 temp</span></li>
-                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Enforce 4.5 s timeout fallback</span></li>
-                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Return attributed sources</span></li>
-              </ul>
-            </div>
+        <!-- Card Header -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-400 shrink-0">
+            @if (iconMap[category.icon]) {
+              <lucide-icon [img]="iconMap[category.icon]" [size]="18"></lucide-icon>
+            }
           </div>
+          <h3 class="text-sm font-semibold text-white leading-tight">{{ category.category }}</h3>
         </div>
+
+        <!-- Skills List -->
+        <div class="flex flex-col gap-3">
+          @for (skill of category.skills; track skill.name) {
+            <div class="flex flex-col gap-1.5">
+              <!-- Skill name + level badge -->
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-sm font-medium text-slate-200">{{ skill.name }}</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border {{ getLevelColor(skill.level) }}">
+                  {{ getLevelBadgeText(skill.level) }}
+                </span>
+              </div>
+              <!-- Items chips -->
+              @if (skill.items && skill.items.length > 0) {
+                <div class="flex flex-wrap gap-1.5">
+                  @for (item of skill.items; track item) {
+                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-700/60 text-slate-300 border border-slate-600/40">
+                      {{ item }}
+                    </span>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+
       </div>
-    </article>
+    }
   </div>
-</div>
+</section>

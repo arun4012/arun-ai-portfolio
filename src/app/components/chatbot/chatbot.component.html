@@ -1,142 +1,190 @@
-<div class="wrap">
-  <div class="grid">
-    <div class="span-5">
-      <h2 id="assistant-h">Angular and Cloudflare engineering assistant</h2>
-    </div>
-    <div class="span-6 start-7">
-      <p class="t-lead">
-        Powered by Cloudflare Workers AI and 80 indexed markdown chunks. Pick a recruiter question or type your own to inspect grounded answers.
-      </p>
-      <p class="mt-4">
-        <a class="link" href="#architecture">See RAG pipeline</a>
-      </p>
-    </div>
-  </div>
+<!-- Floating Chat Button -->
+<button
+  type="button"
+  (click)="toggleChat()"
+  class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600
+         shadow-lg shadow-cyan-500/30 flex items-center justify-center hover:scale-110 transition-transform"
+  [attr.aria-label]="isOpen ? 'Close chat' : 'Open AI assistant'"
+  [attr.aria-expanded]="isOpen"
+>
+  @if (isOpen) {
+    <lucide-icon [img]="XIcon" [size]="24" class="text-white"></lucide-icon>
+  } @else {
+    <lucide-icon [img]="MessageCircleIcon" [size]="24" class="text-white"></lucide-icon>
+  }
+</button>
 
-  <div class="ui app fill" role="region" aria-label="Interactive RAG portfolio assistant">
-    <!-- Left pane: Suggested Questions -->
-    <div class="app__pane app__pane--list">
-      <div class="ui ui-panel ui-win">
-        <div class="ui-win__bar">
-          <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="ui-win__crumb">
-            Knowledge <i>/</i> <b>Prompts</b>
-          </span>
-          <span class="ui-spacer"></span>
-          <span class="ui-win__search" aria-hidden="true">
-            <span class="ui-win__ph">Filter</span>
-            <span class="ui-kbd">/</span>
-          </span>
+<!-- Notification dot when closed -->
+@if (!isOpen) {
+  <div aria-hidden="true"
+       class="fixed bottom-[64px] right-4 sm:bottom-[72px] sm:right-6 z-50 w-5 h-5 rounded-full bg-green-400 border-2 border-slate-950
+              flex items-center justify-center pointer-events-none">
+    <lucide-icon [img]="SparklesIcon" [size]="10" class="text-slate-900"></lucide-icon>
+  </div>
+}
+
+<!-- Chat Window -->
+@if (isOpen) {
+  <div class="fixed bottom-24 right-6 z-50 w-[380px] max-w-[calc(100vw-24px)] h-[550px] max-h-[calc(100vh-120px)]
+              flex flex-col bg-slate-900 border border-slate-700/70 rounded-2xl shadow-2xl shadow-black/50
+              overflow-hidden">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-cyan-900/50 to-blue-900/50
+                border-b border-slate-700/50">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+          <lucide-icon [img]="BotIcon" [size]="18" class="text-white"></lucide-icon>
         </div>
-        <div class="ui-win__body">
-          <nav class="ui-win__side" aria-label="Knowledge sources">
-            <span class="ui-win__nav is-on">All<em>8</em></span>
-            <span class="ui-win__nav">Profile<em>1</em></span>
-            <span class="ui-win__nav">Skills<em>17</em></span>
-            <span class="ui-win__nav">Experience<em>17</em></span>
-            <span class="ui-win__label">Index</span>
-            <span class="ui-win__nav"><span class="ui-win__hash">#</span>Projects</span>
-            <span class="ui-win__nav"><span class="ui-win__hash">#</span>Certs</span>
-          </nav>
-          <div class="ui-win__main">
-            <div class="ui-win__cols" aria-hidden="true">
-              <span>Topic</span><span>Question</span><span>Source</span><span>SLA</span>
-            </div>
-            <ul class="ui-win__rows">
-              @for (q of data.suggestedQuestions; track q.text; let idx = $index) {
-                <li>
-                  <button
-                    type="button"
-                    (click)="askSuggestedQuestion(q.text)"
-                    [disabled]="isLoading"
-                    class="ui-win__row"
-                    [class.is-active]="activeQuestion === q.text"
-                  >
-                    <span class="ui-avatar" [attr.data-tone]="(idx % 5) + 1">{{ idx + 1 }}</span>
-                    <span class="ui-win__who">{{ topicTags[idx] || 'Topic' }}</span>
-                    <span class="ui-win__sub">{{ q.text }}</span>
-                    <span class="ui-win__st">Ready</span>
-                    <span class="ui-win__age">Ask</span>
-                  </button>
-                </li>
-              }
-            </ul>
+        <div>
+          <p class="text-sm font-semibold text-slate-100">Arun's AI Assistant</p>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+            <span class="text-xs text-slate-400">Powered by RAG + Workers AI</span>
           </div>
         </div>
       </div>
-    </div>
-
-    <!-- Right pane: Live Chat Thread -->
-    <div class="app__pane app__pane--open">
-      <div class="ui ui-panel ui-chat">
-        <div class="ui-head">
-          <span class="ui-agent" aria-hidden="true"></span>
-          <div class="ui-title">Arun RAG Assistant</div>
-          <span class="ui-chat__online">Workers AI</span>
-          <span class="ui-spacer"></span>
-          <button
-            type="button"
-            class="app__chat-clear"
-            (click)="clearConversation()"
-            aria-label="Reset conversation"
-          >
-            Reset
-          </button>
-        </div>
-
-        <div #messagesContainer class="ui-chat__body" aria-live="polite">
-          <div class="ui-chat__day">Grounded on profile.json &amp; knowledge-index.json</div>
-          @for (message of messages; track trackByIndex($index)) {
-            @if (message.role === 'user') {
-              <div class="ui-msg ui-msg--me">
-                <span class="ui-msg__text">{{ message.content }}</span>
-              </div>
-            } @else {
-              <div class="ui-msg ui-msg--bot">
-                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
-                <span class="ui-msg__col">
-                  @if (message.isLoading) {
-                    <span class="ui-chat__answer">Retrieving knowledge chunks and querying Llama 3.1 8B…</span>
-                  } @else {
-                    <span class="ui-chat__answer app__chat-content">{{ message.content }}</span>
-                  }
-                  @if (message.sources && message.sources.length > 0) {
-                    <span class="ui-chat__srcs">
-                      @for (source of message.sources; track source) {
-                        <span class="ui-chat__src">{{ source }}</span>
-                      }
-                    </span>
-                  }
-                </span>
-              </div>
-            }
-          }
-        </div>
-
-        <form class="app__chat-form" (submit)="sendMessage(); $event.preventDefault()">
-          <label class="sr-only" for="rag-chat-input">Ask a question about Arun</label>
-          <input
-            #inputField
-            id="rag-chat-input"
-            name="question"
-            type="text"
-            [(ngModel)]="userInput"
-            (keydown)="onKeyDown($event)"
-            placeholder="Ask about Angular, AWS SAA-C03, or notice period"
-            maxlength="500"
-            [disabled]="isLoading"
-            class="app__chat-input"
-          />
-          <button
-            type="submit"
-            [disabled]="!userInput.trim() || isLoading"
-            aria-label="Send question"
-            class="app__chat-send"
-          >
-            {{ isLoading ? 'Sending…' : 'Send' }}
-          </button>
-        </form>
+      <div class="flex items-center gap-1">
+        <button
+          type="button"
+          (click)="clearConversation()"
+          aria-label="Clear conversation"
+          class="p-1.5 text-slate-400 hover:text-red-400 hover:bg-slate-800 rounded-lg transition-colors"
+          title="Clear conversation"
+        >
+          <lucide-icon [img]="Trash2Icon" [size]="16"></lucide-icon>
+        </button>
+        <button
+          type="button"
+          (click)="closeChat()"
+          aria-label="Close chat"
+          class="p-1.5 text-slate-400 hover:text-slate-200 hover:bg-slate-800 rounded-lg transition-colors"
+        >
+          <lucide-icon [img]="XIcon" [size]="16"></lucide-icon>
+        </button>
       </div>
     </div>
+
+    <!-- Messages -->
+    <div
+      #messagesContainer
+      class="flex-1 overflow-y-auto p-4 space-y-4 scroll-smooth"
+    >
+      @for (message of messages; track trackByIndex($index)) {
+        <div
+          class="flex gap-3"
+          [class.flex-row-reverse]="message.role === 'user'"
+        >
+          <!-- Avatar -->
+          <div
+            class="w-8 h-8 rounded-full flex-shrink-0 flex items-center justify-center text-xs"
+            [class.bg-gradient-to-br]="message.role === 'assistant'"
+            [class.from-cyan-500]="message.role === 'assistant'"
+            [class.to-blue-600]="message.role === 'assistant'"
+            [class.bg-slate-700]="message.role === 'user'"
+          >
+            @if (message.role === 'assistant') {
+              <lucide-icon [img]="BotIcon" [size]="16" class="text-white"></lucide-icon>
+            } @else {
+              <lucide-icon [img]="UserIcon" [size]="16" class="text-slate-300"></lucide-icon>
+            }
+          </div>
+
+          <!-- Bubble -->
+          <div class="max-w-[80%]">
+            @if (message.isLoading) {
+              <div class="bg-slate-800 rounded-2xl rounded-tl-sm px-4 py-3">
+                <div class="flex items-center gap-2 text-slate-400">
+                  <div class="flex gap-1">
+                    <span class="w-2 h-2 bg-cyan-500 rounded-full animate-bounce" style="animation-delay:0ms"></span>
+                    <span class="w-2 h-2 bg-cyan-500 rounded-full animate-bounce" style="animation-delay:150ms"></span>
+                    <span class="w-2 h-2 bg-cyan-500 rounded-full animate-bounce" style="animation-delay:300ms"></span>
+                  </div>
+                  <span class="text-xs">Thinking…</span>
+                </div>
+              </div>
+            } @else {
+              <div
+                class="rounded-2xl px-4 py-3 text-sm leading-relaxed"
+                [class.bg-slate-800]="message.role === 'assistant'"
+                [class.rounded-tl-sm]="message.role === 'assistant'"
+                [class.text-slate-200]="message.role === 'assistant'"
+                [class.bg-gradient-to-br]="message.role === 'user'"
+                [class.from-cyan-600]="message.role === 'user'"
+                [class.to-blue-700]="message.role === 'user'"
+                [class.rounded-tr-sm]="message.role === 'user'"
+                [class.text-white]="message.role === 'user'"
+                [ngClass]="message.isError ? 'border border-red-400' : ''"
+              >
+                {{ message.content }}
+              </div>
+
+              <!-- Sources -->
+              @if (message.sources && message.sources.length > 0) {
+                <div class="mt-1 flex flex-wrap gap-1">
+                  @for (source of message.sources; track source) {
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs bg-slate-700/50
+                                 text-slate-400 border border-slate-600/50">
+                      {{ source }}
+                    </span>
+                  }
+                </div>
+              }
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Suggested Questions (only before first user message) -->
+    @if (messages.length <= 1) {
+      <div class="px-4 py-2 border-t border-slate-700/50">
+        <p class="text-xs text-slate-400 mb-2">Suggested questions:</p>
+        <div class="flex flex-wrap gap-1.5">
+          @for (q of data.suggestedQuestions.slice(0, 4); track q.text) {
+            <button
+              (click)="askSuggestedQuestion(q.text)"
+              class="text-xs px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700
+                     text-slate-300 hover:border-cyan-500/40 hover:text-cyan-400 transition-colors"
+            >
+              {{ q.text }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+
+    <!-- Input -->
+    <div class="px-3 py-3 border-t border-slate-700/50 bg-slate-900">
+      <div class="flex items-end gap-2">
+        <textarea
+          #inputField
+          [(ngModel)]="userInput"
+          (keydown)="onKeyDown($event)"
+          placeholder="Ask about Arun's experience, skills, projects…"
+          rows="1"
+          maxlength="500"
+          class="flex-1 bg-slate-800 text-slate-200 placeholder-slate-500 text-sm rounded-xl px-3 py-2.5
+                 border border-slate-700 focus:border-cyan-500/50 focus:outline-none resize-none
+                 max-h-24 overflow-y-auto"
+          [disabled]="isLoading"
+        ></textarea>
+        <button
+          type="button"
+          (click)="sendMessage()"
+          aria-label="Send message"
+          [disabled]="!userInput.trim() || isLoading"
+          class="flex-shrink-0 w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600
+                 flex items-center justify-center hover:from-cyan-400 hover:to-blue-500 transition-all
+                 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <lucide-icon [img]="SendIcon" [size]="18" class="text-white"></lucide-icon>
+        </button>
+      </div>
+      <p class="text-xs text-slate-400 mt-1 text-center">
+        AI responses are based on verified portfolio information
+      </p>
+    </div>
   </div>
-</div>
+}
+
