@@ -56,6 +56,9 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
   private clearUndoTimer?: ReturnType<typeof setTimeout>;
   private shouldScrollToBottom = false;
   private openSub?: Subscription;
+  private isScrollLocked = false;
+  private prevBodyOverflow = '';
+  private prevHtmlOverflow = '';
 
   constructor(
     public chatService: ChatService,
@@ -65,17 +68,14 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
   ngOnInit() {
     this.restoreConversation();
     this.openSub = this.chatService.openChat$.subscribe(() => {
-      if (!this.isOpen) {
-        this.isOpen = true;
-        this.shouldScrollToBottom = true;
-      }
-      setTimeout(() => this.inputField?.nativeElement.focus(), 80);
+      this.openChat();
     });
   }
 
   ngOnDestroy() {
     this.openSub?.unsubscribe();
     if (this.clearUndoTimer) clearTimeout(this.clearUndoTimer);
+    this.unlockPageScroll();
   }
 
   ngAfterViewChecked() {
@@ -90,6 +90,22 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
     if (this.isOpen) {
       this.closeChat();
     }
+  }
+
+  private lockPageScroll() {
+    if (this.isScrollLocked || typeof document === 'undefined') return;
+    this.prevHtmlOverflow = document.documentElement.style.overflow;
+    this.prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    this.isScrollLocked = true;
+  }
+
+  private unlockPageScroll() {
+    if (!this.isScrollLocked || typeof document === 'undefined') return;
+    document.documentElement.style.overflow = this.prevHtmlOverflow;
+    document.body.style.overflow = this.prevBodyOverflow;
+    this.isScrollLocked = false;
   }
 
   private createWelcomeMessage(): ChatMessage {
@@ -135,18 +151,27 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
     }
   }
 
+  openChat() {
+    if (!this.isOpen) {
+      this.isOpen = true;
+      this.lockPageScroll();
+      this.shouldScrollToBottom = true;
+    }
+    setTimeout(() => this.inputField?.nativeElement.focus(), 80);
+  }
+
   toggleChat() {
     if (this.isOpen) {
       this.closeChat();
     } else {
-      this.isOpen = true;
-      setTimeout(() => this.inputField?.nativeElement.focus(), 80);
-      this.shouldScrollToBottom = true;
+      this.openChat();
     }
   }
 
   closeChat() {
+    if (!this.isOpen) return;
     this.isOpen = false;
+    this.unlockPageScroll();
     setTimeout(() => this.launcherBtn?.nativeElement.focus(), 0);
   }
 
@@ -196,13 +221,27 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
   }
 
   jumpToSection(anchor: string) {
-    const el = document.querySelector<HTMLElement>(anchor);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-      if (window.innerWidth < 640) {
-        this.isOpen = false;
+    this.isOpen = false;
+    this.unlockPageScroll();
+    setTimeout(() => {
+      const el = document.querySelector<HTMLElement>(anchor);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
       }
-    }
+    }, 0);
+  }
+
+  autoResizeInput() {
+    const el = this.inputField?.nativeElement;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 96)}px`;
+  }
+
+  private resetInputHeight() {
+    const el = this.inputField?.nativeElement;
+    if (!el) return;
+    el.style.height = '';
   }
 
   sendMessage() {
@@ -217,6 +256,7 @@ export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
     });
 
     this.userInput = '';
+    this.resetInputHeight();
     this.isLoading = true;
     this.shouldScrollToBottom = true;
 
