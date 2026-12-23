@@ -15,6 +15,18 @@ body {
   max-width: 100vw;
 }
 
+code, pre, .font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { @apply bg-slate-900; }
@@ -30,6 +42,7 @@ button,
 input,
 textarea,
 section[id],
+main[id],
 [tabindex] {
   scroll-margin-top: 84px;
 }
@@ -63,9 +76,18 @@ textarea:focus-visible,
   top: 16px;
 }
 
-/* Gradient text utility */
-.gradient-text {
-  @apply bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent;
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Section container */
@@ -73,10 +95,23 @@ textarea:focus-visible,
   @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20;
 }
 
+/* Standardized solid section header accent */
+.section-heading {
+  @apply text-3xl sm:text-4xl font-bold text-slate-50 tracking-tight;
+}
+
+.section-heading-accent {
+  @apply text-cyan-400;
+}
+
+.section-subtitle {
+  @apply text-slate-400 text-base sm:text-lg max-w-2xl mx-auto mt-3;
+}
+
 /* Card */
 .card {
-  @apply bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6 backdrop-blur-sm
-         hover:border-cyan-500/30 transition-all duration-300;
+  @apply bg-slate-800/50 border border-slate-700/50 rounded-2xl p-6
+         hover:border-cyan-500/30 transition-colors duration-200;
 }
 
 /* Badge */
@@ -88,13 +123,4 @@ textarea:focus-visible,
 .skill-chip {
   @apply px-3 py-1 rounded-full text-xs font-medium bg-slate-700/50 text-slate-300
          border border-slate-600/50 hover:border-cyan-500/40 hover:text-cyan-300 transition-colors;
-}
-
-/* Glow effect */
-.glow {
-  box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
-}
-
-.glow:hover {
-  box-shadow: 0 0 30px rgba(6, 182, 212, 0.25);
 }

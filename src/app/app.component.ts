@@ -27,7 +27,7 @@ import { FooterComponent } from './components/footer/footer.component';
   ],
   template: `
     <app-navbar></app-navbar>
-    <main>
+    <main id="main-content" tabindex="-1" class="focus:outline-none">
       <app-hero></app-hero>
       <app-about></app-about>
       <app-skills></app-skills>

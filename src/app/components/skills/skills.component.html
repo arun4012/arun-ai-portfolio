@@ -1,61 +1,58 @@
-<section id="skills" class="section-container bg-slate-900/50">
+<section id="skills" class="section-container bg-slate-950">
   <!-- Section Header -->
   <div class="text-center mb-12">
-    <h2 class="text-3xl md:text-4xl font-bold text-white mb-3">
-      Technical <span class="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Skills</span>
+    <h2 class="section-heading">
+      Technical <span class="section-heading-accent">Skills</span>
     </h2>
-    <p class="text-slate-400 text-lg max-w-xl mx-auto">
-      Technologies and tools I work with professionally
+    <p class="section-subtitle">
+      Core production stack shown cleanly by default; exceptions are badged below.
     </p>
 
-    <!-- Legend -->
-    <div class="flex flex-wrap justify-center gap-3 mt-6">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border bg-cyan-500/10 border-cyan-500/30 text-cyan-400">
-        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-        Professional
+    <!-- Exception-only Legend -->
+    <div class="flex flex-wrap justify-center gap-3 mt-5">
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border bg-emerald-500/10 border-emerald-500/35 text-emerald-300">
+        Certified
       </span>
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border bg-amber-500/10 border-amber-500/30 text-amber-400">
-        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-        Learning
-      </span>
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border bg-slate-500/10 border-slate-500/30 text-slate-400">
-        <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border bg-slate-700/60 border-slate-600 text-slate-300">
         Basic
       </span>
     </div>
   </div>
 
   <!-- Skills Grid -->
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
     @for (category of data.skillCategories; track category.category) {
-      <div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl p-5 flex flex-col gap-4 hover:border-slate-600/60 transition-colors duration-200">
+      <div class="bg-slate-800/50 border border-slate-700/60 rounded-2xl p-5 flex flex-col gap-4 hover:border-slate-600 transition-colors duration-200">
 
         <!-- Card Header -->
         <div class="flex items-center gap-3">
-          <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-cyan-500/10 text-cyan-400 shrink-0">
+          <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-slate-900 border border-slate-700 text-cyan-400 shrink-0"
+               aria-hidden="true">
             @if (iconMap[category.icon]) {
-              <lucide-icon [img]="iconMap[category.icon]" [size]="18"></lucide-icon>
+              <lucide-icon [img]="iconMap[category.icon]" [size]="17"></lucide-icon>
             }
           </div>
-          <h3 class="text-sm font-semibold text-white leading-tight">{{ category.category }}</h3>
+          <h3 class="text-base font-semibold text-slate-50 leading-tight">{{ category.category }}</h3>
         </div>
 
         <!-- Skills List -->
-        <div class="flex flex-col gap-3">
-          @for (skill of category.skills; track skill.name) {
-            <div class="flex flex-col gap-1.5">
-              <!-- Skill name + level badge -->
+        <div class="flex flex-col gap-3.5 divide-y divide-slate-700/50">
+          @for (skill of category.skills; track skill.name; let first = $first) {
+            <div class="flex flex-col gap-2" [class.pt-3]="!first">
+              <!-- Skill name + optional exception badge -->
               <div class="flex items-center justify-between gap-2 flex-wrap">
-                <span class="text-sm font-medium text-slate-200">{{ skill.name }}</span>
-                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold border {{ getLevelColor(skill.level) }}">
-                  {{ getLevelBadgeText(skill.level) }}
-                </span>
+                <span class="text-sm font-medium text-slate-100">{{ skill.name }}</span>
+                @if (getLevelBadgeText(skill.level)) {
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border {{ getLevelColor(skill.level) }}">
+                    {{ getLevelBadgeText(skill.level) }}
+                  </span>
+                }
               </div>
-              <!-- Items chips -->
+              <!-- Items chips (12px floor) -->
               @if (skill.items && skill.items.length > 0) {
                 <div class="flex flex-wrap gap-1.5">
                   @for (item of skill.items; track item) {
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-700/60 text-slate-300 border border-slate-600/40">
+                    <span class="px-2.5 py-0.5 rounded-md text-xs font-medium bg-slate-900/70 text-slate-300 border border-slate-700/70">
                       {{ item }}
                     </span>
                   }

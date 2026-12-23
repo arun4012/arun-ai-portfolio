@@ -1,16 +1,17 @@
 <nav
-  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+  aria-label="Primary"
+  class="fixed top-0 left-0 right-0 z-50 transition-colors duration-200"
   [ngClass]="{
-    'bg-slate-900/98 backdrop-blur-md shadow-lg border-b border-slate-800/80': isScrolled || isMobileMenuOpen,
+    'bg-slate-900/95 backdrop-blur-md shadow-lg shadow-black/25 border-b border-slate-800/90': isScrolled || isMobileMenuOpen,
     'bg-transparent': !isScrolled && !isMobileMenuOpen
   }"
 >
   <a
-    href="#about"
-    (click)="scrollTo('#about'); $event.preventDefault()"
+    href="#main-content"
+    (click)="scrollTo('#main-content'); $event.preventDefault()"
     class="skip-link"
   >
-    Skip to content
+    Skip to main content
   </a>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16">
@@ -18,7 +19,7 @@
       <a
         href="#hero"
         (click)="scrollTo('#hero'); $event.preventDefault()"
-        class="text-xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent cursor-pointer hover:opacity-80 transition-opacity py-2"
+        class="text-xl font-bold text-slate-50 tracking-tight cursor-pointer hover:text-cyan-400 transition-colors py-2"
       >
         {{ data.profile.name }}
       </a>
@@ -29,7 +30,11 @@
           <a
             [href]="link.href"
             (click)="scrollTo(link.href); $event.preventDefault()"
-            class="px-3 py-2 text-sm text-slate-300 hover:text-cyan-400 transition-colors cursor-pointer rounded-lg hover:bg-slate-800/50"
+            [attr.aria-current]="activeSection === link.href ? 'location' : null"
+            class="px-3 py-2 text-sm font-medium transition-colors cursor-pointer rounded-lg"
+            [ngClass]="activeSection === link.href
+              ? 'text-cyan-400 bg-slate-800/70'
+              : 'text-slate-300 hover:text-slate-50 hover:bg-slate-800/50'"
           >
             {{ link.label }}
           </a>
@@ -37,9 +42,9 @@
         <a
           href="assets/Arun_Angular_Profile.pdf"
           download
-          class="ml-3 inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-950 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg hover:from-cyan-300 hover:to-blue-400 transition-colors"
+          class="ml-3 inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-slate-950 bg-cyan-400 rounded-lg hover:bg-cyan-300 transition-colors"
         >
-          <lucide-icon [img]="DownloadIcon" [size]="16"></lucide-icon>
+          <lucide-icon [img]="DownloadIcon" [size]="16" aria-hidden="true"></lucide-icon>
           Resume
         </a>
       </div>
@@ -50,25 +55,29 @@
         type="button"
         aria-label="Toggle menu"
         [attr.aria-expanded]="isMobileMenuOpen"
-        class="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-slate-300 hover:text-white rounded-lg hover:bg-slate-800/80 transition-colors"
+        class="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-slate-200 hover:text-white rounded-lg hover:bg-slate-800/80 transition-colors"
       >
         @if (isMobileMenuOpen) {
-          <lucide-icon [img]="XIcon" [size]="24"></lucide-icon>
+          <lucide-icon [img]="XIcon" [size]="24" aria-hidden="true"></lucide-icon>
         } @else {
-          <lucide-icon [img]="MenuIcon" [size]="24"></lucide-icon>
+          <lucide-icon [img]="MenuIcon" [size]="24" aria-hidden="true"></lucide-icon>
         }
       </button>
     </div>
 
-    <!-- Mobile Menu Drawer (Opaque background to prevent overlapping) -->
+    <!-- Mobile Menu Drawer -->
     @if (isMobileMenuOpen) {
-      <div class="md:hidden pb-5 pt-2 border-t border-slate-800/80 bg-slate-900/98 backdrop-blur-xl px-2 shadow-2xl rounded-b-2xl">
-        <div class="flex flex-col space-y-1.5 pt-1">
+      <div class="md:hidden pb-5 pt-2 border-t border-slate-800 bg-slate-900/95 px-2 shadow-2xl shadow-black/40 rounded-b-2xl">
+        <div class="flex flex-col space-y-1 pt-1">
           @for (link of navLinks; track link.href) {
             <a
               [href]="link.href"
               (click)="scrollTo(link.href); $event.preventDefault()"
-              class="px-4 py-3 text-base font-medium text-slate-200 hover:text-cyan-400 hover:bg-slate-800/80 rounded-xl transition-colors cursor-pointer"
+              [attr.aria-current]="activeSection === link.href ? 'location' : null"
+              class="min-h-[44px] flex items-center px-4 py-2.5 text-base font-medium rounded-xl transition-colors cursor-pointer"
+              [ngClass]="activeSection === link.href
+                ? 'text-cyan-400 bg-slate-800/80'
+                : 'text-slate-200 hover:text-cyan-400 hover:bg-slate-800/60'"
             >
               {{ link.label }}
             </a>
@@ -78,9 +87,9 @@
               href="assets/Arun_Angular_Profile.pdf"
               download
               (click)="closeMobileMenu()"
-              class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-xl shadow-md hover:from-cyan-300 hover:to-blue-400 transition-all"
+              class="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-slate-950 bg-cyan-400 rounded-xl hover:bg-cyan-300 transition-colors"
             >
-              <lucide-icon [img]="DownloadIcon" [size]="16"></lucide-icon>
+              <lucide-icon [img]="DownloadIcon" [size]="16" aria-hidden="true"></lucide-icon>
               Download Resume
             </a>
           </div>
@@ -89,3 +98,11 @@
     }
   </div>
 </nav>
+
+@if (isMobileMenuOpen) {
+  <div
+    class="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-[2px] md:hidden"
+    aria-hidden="true"
+    (click)="closeMobileMenu()"
+  ></div>
+}

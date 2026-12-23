@@ -1,10 +1,30 @@
-import { Component, OnInit, ViewChild, ElementRef, AfterViewChecked } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  ViewChild,
+  ElementRef,
+  AfterViewChecked,
+  HostListener,
+} from '@angular/core';
 import { CommonModule, NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { LucideAngularModule, MessageCircle, X, Send, Trash2, Bot, User, Sparkles, ChevronDown, Loader } from 'lucide-angular';
+import { Subscription } from 'rxjs';
+import {
+  LucideAngularModule,
+  MessageCircle,
+  X,
+  Send,
+  Trash2,
+  Bot,
+  User,
+  RotateCcw,
+} from 'lucide-angular';
 import { ChatService } from '../../services/chat.service';
 import { PortfolioDataService } from '../../services/portfolio-data.service';
 import { ChatMessage } from '../../models/portfolio.models';
+
+const CHAT_STORAGE_KEY = 'arun_portfolio_chat_v1';
 
 @Component({
   selector: 'app-chatbot',
@@ -13,9 +33,10 @@ import { ChatMessage } from '../../models/portfolio.models';
   templateUrl: './chatbot.component.html',
   styleUrl: './chatbot.component.css',
 })
-export class ChatbotComponent implements OnInit, AfterViewChecked {
-  @ViewChild('messagesContainer') messagesContainer!: ElementRef;
-  @ViewChild('inputField') inputField!: ElementRef;
+export class ChatbotComponent implements OnInit, OnDestroy, AfterViewChecked {
+  @ViewChild('messagesContainer') messagesContainer?: ElementRef<HTMLDivElement>;
+  @ViewChild('inputField') inputField?: ElementRef<HTMLTextAreaElement>;
+  @ViewChild('launcherBtn') launcherBtn?: ElementRef<HTMLButtonElement>;
 
   readonly MessageCircleIcon = MessageCircle;
   readonly XIcon = X;
@@ -23,23 +44,38 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
   readonly Trash2Icon = Trash2;
   readonly BotIcon = Bot;
   readonly UserIcon = User;
-  readonly SparklesIcon = Sparkles;
-  readonly ChevronDownIcon = ChevronDown;
-  readonly LoaderIcon = Loader;
+  readonly RotateCcwIcon = RotateCcw;
 
+  readonly maxChars = 500;
   isOpen = false;
   userInput = '';
   messages: ChatMessage[] = [];
   isLoading = false;
+  showPromptsAfterReply = false;
+  clearedBackup: ChatMessage[] | null = null;
+  private clearUndoTimer?: ReturnType<typeof setTimeout>;
   private shouldScrollToBottom = false;
+  private openSub?: Subscription;
 
   constructor(
     public chatService: ChatService,
     public data: PortfolioDataService
-  ) { }
+  ) {}
 
   ngOnInit() {
-    this.addWelcomeMessage();
+    this.restoreConversation();
+    this.openSub = this.chatService.openChat$.subscribe(() => {
+      if (!this.isOpen) {
+        this.isOpen = true;
+        this.shouldScrollToBottom = true;
+      }
+      setTimeout(() => this.inputField?.nativeElement.focus(), 80);
+    });
+  }
+
+  ngOnDestroy() {
+    this.openSub?.unsubscribe();
+    if (this.clearUndoTimer) clearTimeout(this.clearUndoTimer);
   }
 
   ngAfterViewChecked() {
@@ -49,40 +85,131 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
     }
   }
 
-  private addWelcomeMessage() {
-    this.messages.push({
+  @HostListener('document:keydown.escape')
+  onEscape() {
+    if (this.isOpen) {
+      this.closeChat();
+    }
+  }
+
+  private createWelcomeMessage(): ChatMessage {
+    return {
       role: 'assistant',
-      content: `Hi! I'm Arun's AI portfolio assistant. You can ask me about his professional background, Angular experience, technical skills, projects, certifications and career availability.`,
+      content: `Hi! I'm Arun's AI portfolio assistant. Ask me about his Angular experience, skills, projects, certifications, 90-day notice period, or how to reach him.`,
       timestamp: new Date(),
-    });
+    };
+  }
+
+  private restoreConversation() {
+    try {
+      const raw = sessionStorage.getItem(CHAT_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Array<{
+          role: 'user' | 'assistant' | 'system';
+          content: string;
+          timestamp: string;
+          sources?: string[];
+          isError?: boolean;
+          retryText?: string;
+        }>;
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          this.messages = parsed.map((m) => ({
+            ...m,
+            timestamp: new Date(m.timestamp),
+          }));
+          return;
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+    this.messages = [this.createWelcomeMessage()];
+  }
+
+  private persistConversation() {
+    try {
+      const toSave = this.messages.filter((m) => !m.isLoading).slice(-30);
+      sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(toSave));
+    } catch {
+      // ignore storage quota errors
+    }
   }
 
   toggleChat() {
-    this.isOpen = !this.isOpen;
     if (this.isOpen) {
-      setTimeout(() => this.inputField?.nativeElement.focus(), 100);
+      this.closeChat();
+    } else {
+      this.isOpen = true;
+      setTimeout(() => this.inputField?.nativeElement.focus(), 80);
       this.shouldScrollToBottom = true;
     }
   }
 
   closeChat() {
     this.isOpen = false;
+    setTimeout(() => this.launcherBtn?.nativeElement.focus(), 0);
   }
 
   clearConversation() {
-    this.messages = [];
-    this.addWelcomeMessage();
+    if (this.messages.length <= 1) return;
+    this.clearedBackup = [...this.messages];
+    this.messages = [this.createWelcomeMessage()];
+    this.showPromptsAfterReply = false;
+    this.persistConversation();
+    if (this.clearUndoTimer) clearTimeout(this.clearUndoTimer);
+    this.clearUndoTimer = setTimeout(() => {
+      this.clearedBackup = null;
+    }, 6000);
+  }
+
+  undoClear() {
+    if (!this.clearedBackup) return;
+    this.messages = this.clearedBackup;
+    this.clearedBackup = null;
+    if (this.clearUndoTimer) clearTimeout(this.clearUndoTimer);
+    this.persistConversation();
+    this.shouldScrollToBottom = true;
   }
 
   askSuggestedQuestion(question: string) {
+    this.showPromptsAfterReply = false;
     this.userInput = question;
     this.sendMessage();
+  }
+
+  retryMessage(msg: ChatMessage) {
+    if (!msg.retryText || this.isLoading) return;
+    const text = msg.retryText;
+    this.userInput = text;
+    this.sendMessage();
+  }
+
+  getSourceAnchor(source: string): string | null {
+    const s = source.toLowerCase();
+    if (s.includes('experience') || s.includes('tcs') || s.includes('role')) return '#experience';
+    if (s.includes('skill') || s.includes('tech')) return '#skills';
+    if (s.includes('project') || s.includes('ecm') || s.includes('portfolio')) return '#projects';
+    if (s.includes('cert')) return '#certifications';
+    if (s.includes('contact') || s.includes('availab') || s.includes('notice')) return '#contact';
+    if (s.includes('about') || s.includes('profile') || s.includes('edu')) return '#about';
+    return null;
+  }
+
+  jumpToSection(anchor: string) {
+    const el = document.querySelector<HTMLElement>(anchor);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+      if (window.innerWidth < 640) {
+        this.isOpen = false;
+      }
+    }
   }
 
   sendMessage() {
     const question = this.userInput.trim();
     if (!question || this.isLoading) return;
 
+    this.clearedBackup = null;
     this.messages.push({
       role: 'user',
       content: question,
@@ -93,7 +220,6 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
     this.isLoading = true;
     this.shouldScrollToBottom = true;
 
-    // Add loading placeholder
     const loadingMsg: ChatMessage = {
       role: 'assistant',
       content: '',
@@ -102,7 +228,7 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
     };
     this.messages.push(loadingMsg);
 
-    const historyForApi = this.messages.filter(m => !m.isLoading).slice(0, -1);
+    const historyForApi = this.messages.filter((m) => !m.isLoading && !m.isError).slice(0, -1);
 
     this.chatService.sendMessage(question, historyForApi).subscribe({
       next: (response) => {
@@ -117,6 +243,7 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
         }
         this.isLoading = false;
         this.shouldScrollToBottom = true;
+        this.persistConversation();
       },
       error: (err) => {
         const idx = this.messages.indexOf(loadingMsg);
@@ -126,10 +253,12 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
             content: err.message || 'Something went wrong. Please try again.',
             timestamp: new Date(),
             isError: true,
+            retryText: question,
           };
         }
         this.isLoading = false;
         this.shouldScrollToBottom = true;
+        this.persistConversation();
       },
     });
   }
@@ -147,7 +276,9 @@ export class ChatbotComponent implements OnInit, AfterViewChecked {
       if (container) {
         container.scrollTop = container.scrollHeight;
       }
-    } catch { }
+    } catch {
+      // ignore scroll errors
+    }
   }
 
   trackByIndex(index: number) {

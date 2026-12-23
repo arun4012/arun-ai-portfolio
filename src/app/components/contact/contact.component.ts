@@ -3,13 +3,11 @@ import { CommonModule, NgClass } from '@angular/common';
 import {
   LucideAngularModule,
   Mail,
-  Phone,
   Linkedin,
   Github,
   Download,
   MapPin,
   Clock,
-  Send,
   Copy,
   Check,
   ExternalLink,
@@ -25,57 +23,70 @@ import { PortfolioDataService } from '../../services/portfolio-data.service';
 })
 export class ContactComponent {
   readonly MailIcon = Mail;
-  readonly PhoneIcon = Phone;
   readonly LinkedinIcon = Linkedin;
   readonly GithubIcon = Github;
   readonly DownloadIcon = Download;
   readonly MapPinIcon = MapPin;
   readonly ClockIcon = Clock;
-  readonly SendIcon = Send;
   readonly CopyIcon = Copy;
   readonly CheckIcon = Check;
   readonly ExternalLinkIcon = ExternalLink;
 
   copied = false;
+  copyError = '';
+  readonly contactLinks: Array<{
+    icon: string;
+    label: string;
+    value: string;
+    href: string;
+    description: string;
+  }>;
 
-  constructor(public data: PortfolioDataService) {}
+  constructor(public data: PortfolioDataService) {
+    this.contactLinks = [
+      {
+        icon: 'mail',
+        label: 'Email',
+        value: this.data.profile.email,
+        href: `mailto:${this.data.profile.email}`,
+        description: 'Send me an email',
+      },
+      {
+        icon: 'linkedin',
+        label: 'LinkedIn',
+        value: this.data.profile.linkedin.replace(/^https?:\/\//, ''),
+        href: this.data.profile.linkedin,
+        description: 'Connect professionally',
+      },
+      {
+        icon: 'github',
+        label: 'GitHub',
+        value: this.data.profile.github.replace(/^https?:\/\//, ''),
+        href: this.data.profile.github,
+        description: 'View my code',
+      },
+    ];
+  }
 
-  readonly contactLinks = [
-    {
-      icon: 'mail',
-      label: 'Email',
-      value: 'arunariraja@gmail.com',
-      href: 'mailto:arunariraja@gmail.com',
-      description: 'Send me an email',
-    },
-    {
-      icon: 'linkedin',
-      label: 'LinkedIn',
-      value: 'linkedin.com/in/arunarivalagan',
-      href: 'https://linkedin.com/in/arunarivalagan',
-      description: 'Connect professionally',
-    },
-    {
-      icon: 'github',
-      label: 'GitHub',
-      value: 'github.com/arun4012',
-      href: 'https://github.com/arun4012',
-      description: 'View my code',
-    },
-  ];
-
-  copyEmail(event?: MouseEvent) {
+  async copyEmail(event?: MouseEvent) {
     if (event) {
       event.preventDefault();
       event.stopPropagation();
     }
-    if (navigator?.clipboard) {
-      navigator.clipboard.writeText(this.data.profile.email);
-    }
-    this.copied = true;
-    setTimeout(() => {
+    this.copyError = '';
+    try {
+      if (!navigator?.clipboard?.writeText) {
+        throw new Error('Clipboard unavailable');
+      }
+      await navigator.clipboard.writeText(this.data.profile.email);
+      this.copied = true;
+      setTimeout(() => {
+        this.copied = false;
+      }, 2500);
+    } catch {
       this.copied = false;
-    }, 2500);
+      this.copyError = 'Copy failed — please select the email address directly.';
+    }
   }
 
   openGmail(event?: MouseEvent) {

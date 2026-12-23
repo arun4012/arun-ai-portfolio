@@ -70,45 +70,30 @@ export class PortfolioDataService {
       ],
     },
     {
-      category: 'API & Integration',
+      category: 'API & Testing',
       icon: 'plug',
       skills: [
-        { name: 'REST APIs', items: ['Design', 'Consumption', 'Error Handling'], level: 'professional' },
-        { name: 'Angular HttpClient', items: ['Interceptors', 'RxJS Operators'], level: 'professional' },
-      ],
-    },
-    {
-      category: 'Testing',
-      icon: 'check-circle',
-      skills: [
+        { name: 'REST APIs & HttpClient', items: ['Design', 'Interceptors', 'RxJS Operators', 'Error Handling'], level: 'professional' },
         { name: 'Jasmine & Karma', items: ['Unit Tests', 'Component Tests'], level: 'professional' },
         { name: 'Regression Testing', items: ['Manual', 'Automated'], level: 'professional' },
       ],
     },
     {
-      category: 'Tools & DevOps',
-      icon: 'wrench',
-      skills: [
-        { name: 'Git & GitHub', items: ['PRs', 'Code Reviews', 'Actions'], level: 'professional' },
-        { name: 'Azure DevOps / Jira', items: ['Sprints', 'Boards', 'Tracking'], level: 'professional' },
-        { name: 'CI/CD', items: ['GitHub Actions', 'JFrog Artifactory'], level: 'professional' },
-      ],
-    },
-    {
-      category: 'Cloud & DevOps',
+      category: 'Cloud, DevOps & Workflow',
       icon: 'cloud',
       skills: [
-        { name: 'Kubernetes (KCNA)', items: ['Containers', 'Orchestration', 'CNCF'], level: 'learning' },
-        { name: 'AWS', items: ['SAA-C03 Certified', 'Cloud Fundamentals'], level: 'learning' },
+        { name: 'Kubernetes (KCNA)', items: ['Containers', 'Orchestration', 'CNCF'], level: 'certified' },
+        { name: 'AWS (SAA-C03)', items: ['Solution Architecture', 'Cloud Fundamentals'], level: 'certified' },
+        { name: 'Git, CI/CD & Tracking', items: ['GitHub Actions', 'JFrog Artifactory', 'Azure DevOps', 'Jira'], level: 'professional' },
       ],
     },
     {
-      category: 'AI & Dev Tools',
+      category: 'AI & Prompt Engineering',
       icon: 'sparkles',
       skills: [
-        { name: 'Prompt Engineering', items: ['Few-Shot & CoT', 'System Prompt Design', 'Guardrails & Grounding', 'Context Optimization', 'Structured JSON'], level: 'professional' },
-        { name: 'Claude Code & AI Dev', items: ['Claude Code CLI', 'Agentic Workflows', 'Prompt-Driven Refactoring', 'Test Synthesis', 'GitHub Copilot'], level: 'professional' },
-        { name: 'Generative AI & RAG', items: ['RAG Architecture', 'Vector Search & Embeddings', 'Cloudflare Workers AI', 'Hallucination Mitigation'], level: 'professional' },
+        { name: 'Prompt Engineering', items: ['Few-Shot & CoT', 'System Prompt Design', 'Guardrails & Grounding', 'Structured JSON'], level: 'professional' },
+        { name: 'Claude Code & AI Dev', items: ['Claude Code CLI', 'Agentic Workflows', 'Prompt-Driven Refactoring', 'GitHub Copilot'], level: 'professional' },
+        { name: 'Generative AI & RAG', items: ['RAG Architecture', 'Vector Search & Embeddings', 'Cloudflare Workers AI'], level: 'professional' },
       ],
     },
   ];
@@ -240,6 +225,7 @@ export class PortfolioDataService {
         'Demonstrates full-stack + GenAI capabilities',
       ],
       featured: true,
+      repoUrl: 'https://github.com/arun4012/arun-ai-portfolio',
       promptArchitecture: {
         summary: 'Production prompt engineering pipeline combining strict role boundary conditioning, zero-shot context injection, grounding constraints, and deterministic fast-paths.',
         principles: [

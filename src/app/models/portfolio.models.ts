@@ -33,7 +33,7 @@ export interface Education {
 export interface Skill {
   name: string;
   items: string[];
-  level: 'professional' | 'learning' | 'basic';
+  level: 'professional' | 'certified' | 'learning' | 'basic';
 }
 
 export interface SkillCategory {
@@ -81,6 +81,8 @@ export interface Project {
   challenges: { challenge: string; solution: string }[];
   outcomes: string[];
   featured?: boolean;
+  repoUrl?: string;
+  liveUrl?: string;
   promptArchitecture?: ProjectPromptArchitecture;
 }
 
@@ -100,6 +102,7 @@ export interface ChatMessage {
   sources?: string[];
   isLoading?: boolean;
   isError?: boolean;
+  retryText?: string;
 }
 
 export interface ChatResponse {
