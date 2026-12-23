@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Arun A. monogram">
+  <!-- Rounded square badge matching portfolio slate-950 with crisp slate-700 rim for dark tabs -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0a0f1e" stroke="#334155" stroke-width="2.2"/>
+  <!-- Cyan crossbar layered behind white legs for razor-clean flush seams -->
+  <rect x="17" y="36.2" width="19" height="6" fill="#22d3ee"/>
+  <!-- Symmetric hollow geometric 'A' legs centered at x=26.5 -->
+  <path
+    d="M22.5 13 H30.5 L43 50 H34.8 L26.5 23.2 L18.2 50 H10 Z"
+    fill="#f8fafc"
+  />
+  <!-- Signature cyan period for 'Arun A.' (optically balanced: left=10, right=53.9, center=31.95) -->
+  <circle cx="49.5" cy="45.8" r="4.4" fill="#22d3ee"/>
+</svg>
