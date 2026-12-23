@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, Code2, Palette, Activity, Plug, CheckCircle, Wrench, Cloud, Sparkles, Star } from 'lucide-angular';
+import { LucideAngularModule, Code2, Palette, Activity, Plug, Cloud, Sparkles } from 'lucide-angular';
 import { PortfolioDataService } from '../../services/portfolio-data.service';
 
 @Component({
@@ -11,17 +11,6 @@ import { PortfolioDataService } from '../../services/portfolio-data.service';
   styleUrl: './skills.component.css',
 })
 export class SkillsComponent {
-  readonly Code2Icon = Code2;
-  readonly PaletteIcon = Palette;
-  readonly ActivityIcon = Activity;
-  readonly PlugIcon = Plug;
-  readonly CheckCircleIcon = CheckCircle;
-  readonly WrenchIcon = Wrench;
-  readonly CloudIcon = Cloud;
-  readonly SparklesIcon = Sparkles;
-  readonly StarIcon = Star;
-
-  // Map string icon name to actual icon object
   iconMap: Record<string, any> = {};
 
   constructor(public data: PortfolioDataService) {
@@ -30,8 +19,6 @@ export class SkillsComponent {
       'palette': Palette,
       'activity': Activity,
       'plug': Plug,
-      'check-circle': CheckCircle,
-      'wrench': Wrench,
       'cloud': Cloud,
       'sparkles': Sparkles,
     };
@@ -39,20 +26,19 @@ export class SkillsComponent {
 
   getLevelColor(level: string): string {
     switch (level) {
-      case 'professional': return 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400';
-      case 'learning': return 'bg-amber-500/10 border-amber-500/30 text-amber-400';
-      case 'basic': return 'bg-slate-500/10 border-slate-500/30 text-slate-400';
-      default: return 'bg-slate-700/50 border-slate-600 text-slate-400';
+      case 'certified': return 'bg-emerald-500/10 border-emerald-500/35 text-emerald-300';
+      case 'learning': return 'bg-amber-500/10 border-amber-500/35 text-amber-300';
+      case 'basic': return 'bg-slate-700/60 border-slate-600 text-slate-300';
+      default: return '';
     }
   }
 
   getLevelBadgeText(level: string): string {
     switch (level) {
-      case 'professional': return 'Professional';
+      case 'certified': return 'Certified';
       case 'learning': return 'Learning';
       case 'basic': return 'Basic';
       default: return '';
     }
   }
 }
-

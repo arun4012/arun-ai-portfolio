@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, Github, Linkedin, Mail, Heart } from 'lucide-angular';
+import { LucideAngularModule, Github, Linkedin, Mail } from 'lucide-angular';
 import { PortfolioDataService } from '../../services/portfolio-data.service';
 
 @Component({
@@ -14,10 +14,8 @@ export class FooterComponent {
   readonly GithubIcon = Github;
   readonly LinkedinIcon = Linkedin;
   readonly MailIcon = Mail;
-  readonly HeartIcon = Heart;
 
   readonly currentYear = new Date().getFullYear();
 
   constructor(public data: PortfolioDataService) {}
 }
-

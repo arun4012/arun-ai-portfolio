@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, throwError } from 'rxjs';
+import { Observable, Subject, throwError } from 'rxjs';
 import { catchError, timeout } from 'rxjs/operators';
 import { ChatMessage, ChatResponse } from '../models/portfolio.models';
 
@@ -8,8 +8,14 @@ import { ChatMessage, ChatResponse } from '../models/portfolio.models';
 export class ChatService {
   private readonly apiUrl = '/api/chat';
   private readonly timeoutMs = 45000;
+  private readonly openChatSubject = new Subject<void>();
+  readonly openChat$ = this.openChatSubject.asObservable();
 
   constructor(private http: HttpClient) {}
+
+  requestOpenChat() {
+    this.openChatSubject.next();
+  }
 
   sendMessage(
     question: string,

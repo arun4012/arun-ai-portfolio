@@ -1,13 +1,7 @@
-.bounce-arrow {
-  animation: bounce 2s infinite;
+.scroll-btn {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
 }
 
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
-}
-
-.blob {
-  filter: blur(80px);
-  animation: pulse 4s ease-in-out infinite;
+.scroll-btn:hover {
+  transform: translateY(3px);
 }

@@ -1,6 +1,19 @@
 import { Component } from '@angular/core';
 import { CommonModule, NgClass } from '@angular/common';
-import { LucideAngularModule, Code2, ExternalLink, ChevronDown, ChevronUp, Briefcase, User, Layers, Trophy, Lightbulb, Star, Sparkles, Terminal, ShieldCheck } from 'lucide-angular';
+import {
+  LucideAngularModule,
+  ExternalLink,
+  ChevronDown,
+  ChevronUp,
+  Briefcase,
+  User,
+  Layers,
+  Trophy,
+  Lightbulb,
+  Star,
+  Sparkles,
+  Terminal,
+} from 'lucide-angular';
 import { PortfolioDataService } from '../../services/portfolio-data.service';
 
 @Component({
@@ -11,7 +24,6 @@ import { PortfolioDataService } from '../../services/portfolio-data.service';
   styleUrl: './projects.component.css',
 })
 export class ProjectsComponent {
-  readonly Code2Icon = Code2;
   readonly ExternalLinkIcon = ExternalLink;
   readonly ChevronDownIcon = ChevronDown;
   readonly ChevronUpIcon = ChevronUp;
@@ -23,9 +35,9 @@ export class ProjectsComponent {
   readonly StarIcon = Star;
   readonly SparklesIcon = Sparkles;
   readonly TerminalIcon = Terminal;
-  readonly ShieldCheckIcon = ShieldCheck;
 
-  expandedIndex = 0;
+  // Default-expand the Arun AI Portfolio (index 1) so the Prompt Engineering showcase leads immediately
+  expandedIndex = 1;
   showPromptTemplate: { [key: number]: boolean } = {};
 
   constructor(public data: PortfolioDataService) {}
@@ -38,4 +50,3 @@ export class ProjectsComponent {
     this.showPromptTemplate[index] = !this.showPromptTemplate[index];
   }
 }
-
